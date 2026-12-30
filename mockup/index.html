@@ -20,38 +20,38 @@
 <div id="text">
 <section data-v="0">
 <h1>How can society make sound decisions about the physical world when the evidence is never complete?</h1>
-<p>We develop probabilistic and AI methods that help engineers and authorities decide when to inspect, repair, reuse or replace structures, using the evidence they have and at a level of risk they can justify.</p>
+<p>We develop probabilistic models and reinforcement learning methods to plan the inspection, repair and reuse of structures. The plans account for the uncertainty in the condition of each structure and for the risk of failure.</p>
 <p class="toc"><a href="#scale">Managing infrastructure at scale</a><br><a href="#evidence">What evidence is enough?</a><br><a href="#learned">What has the policy learned?</a><br><a href="#climate">Deciding under an uncertain climate</a><br><a href="#practice">Putting policies into practice</a></p>
 <p class="cap">The drawing follows sixty structures for forty years. A line thickens as the chance of failure grows. A ring is an inspection, a blue bar is a repair, and a red dot is a failure. It is computed in your browser by a small model made for this page.</p>
 </section>
 <section data-v="0" id="scale">
 <h2>Managing infrastructure at scale</h2>
-<p>Wind farms, bridges and roads deteriorate at rates that can only be estimated. Each year someone has to choose what to inspect, what to repair and what to leave, and with hundreds of components there are far too many combinations to compare.</p>
-<p>We train cooperating agents, one for each component, to plan for the system as a whole. On road networks with a limited budget, their best plans cost <a href="https://arxiv.org/abs/2612.32677">up to 24% less than an optimized engineering rule</a>. The test environments are open, so that others can try their own methods.</p>
+<p>Structures deteriorate at rates that can only be estimated from inspections. An operator with hundreds of components has to decide every year which ones to inspect or repair, and the number of possible plans grows exponentially with the number of components.</p>
+<p>We train one agent per component with multi-agent reinforcement learning, and all agents minimize the same total cost. In road networks with a limited budget, the best trained policies cost <a href="https://arxiv.org/abs/2612.32677">up to 24% less than an optimized engineering rule</a>. The environments are open source.</p>
 </section>
 <section data-v="1" id="evidence">
 <h2>What evidence is enough?</h2>
-<p>Before a component enters service, someone has to judge that enough is known about it. This is hard for a new material, which has little history, and for a component reused from an older structure, whose records may be incomplete.</p>
-<p>We develop probabilistic methods that combine records, measurements and model predictions, and that state how uncertain the result is. They also help decide <a href="https://arxiv.org/abs/2507.04929">which data are worth collecting</a> when the budget is limited.</p>
-<p class="cap">In the drawing, one structure is enlarged. The dark band covers the damage we consider plausible, and the line inside it is the middle estimate. The band widens while nothing is measured and narrows after an inspection.</p>
+<p>The reliability of a structural component has to be demonstrated before it enters service. For a new material, there are few test results. For a component reused from an older structure, the load history or the original records may be missing.</p>
+<p>Our Bayesian methods estimate reliability from the tests and records that exist, and report the uncertainty of the estimate. We also study <a href="https://arxiv.org/abs/2507.04929">which data to collect</a> for training a model when the budget is limited.</p>
+<p class="cap">One structure is enlarged here. The dark band covers the damage we consider plausible, and the line inside it is the middle estimate. The band widens while nothing is measured and narrows after an inspection.</p>
 <label for="noise">Precision of each inspection</label>
 <input id="noise" type="range" min="0" max="10" step="1" value="7">
 <output id="o1" for="noise"></output>
 </section>
 <section data-v="2" id="learned">
 <h2>What has the policy learned?</h2>
-<p>A trained policy can outperform the rules engineers use today and still offer no reason for a decision. An operator will hesitate to postpone a repair on that basis.</p>
-<p>We look for short symbolic rules inside these policies that an engineer can read, check and correct. We also study how agents come to work together. In <a href="https://doi.org/10.1016/j.ress.2023.109144">one study</a>, they learned to group their inspections into shared campaigns without being told to.</p>
-<p class="cap">In the drawing, every decision has moved to the point where it was taken, given the years since the last repair and the estimated damage. Rings are inspections and dots are years without one. The shaded area is a short rule fitted to reproduce them.</p>
+<p>A policy trained with deep reinforcement learning is a neural network, and an engineer cannot read from it why a repair is postponed. We search for symbolic rules that reproduce the decisions of the policy and that an engineer can check.</p>
+<p>A second question is how agents coordinate. In <a href="https://doi.org/10.1016/j.ress.2023.109144">one study</a>, every inspection campaign had a fixed cost, and the agents learned to inspect most components in the same year, although no rule required it.</p>
+<p class="cap">Each decision is placed by the years since the last repair and the estimated damage when it was taken. Rings are inspections and dots are years without one. The shaded area is a short rule fitted to reproduce them.</p>
 <label for="rule">Conditions the rule may use</label>
 <input id="rule" type="range" min="1" max="5" step="2" value="1">
 <output id="o3" for="rule"></output>
 </section>
 <section data-v="3" id="climate">
 <h2>Deciding under an uncertain climate</h2>
-<p>Infrastructure lasts for decades, and experts may not agree on how likely each future climate is. Acting too late leaves people exposed, while building too early or too large can rule out better options later.</p>
-<p>We study plans that can change as new information arrives: what to do now, which observations would justify a change, and when that flexibility is worth its cost.</p>
-<p class="cap">In the drawing, twelve structures share the same first twelve years and then enter five futures, in which damage accelerates at different rates. The two plans below need about the same number of repairs in the mildest future.</p>
+<p>Structures built today will be in service for decades, and there is no agreed probability for each climate projection over that period. Building protection too late leads to losses, while building it too early may mean building more than is needed.</p>
+<p>In an adaptive plan, the next intervention depends on what has been observed so far. We study when the losses avoided by such a plan exceed the cost of keeping options open.</p>
+<p class="cap">Twelve structures share the same first twelve years and then enter five futures, in which damage accelerates at different rates. The two plans below need about the same number of repairs in the mildest future.</p>
 <fieldset><legend>After year 12</legend>
 <label><input type="radio" name="plan" id="fixed" value="1" checked> Follow a fixed schedule</label>
 <label><input type="radio" name="plan" id="adapt" value="0"> Adapt to each inspection</label></fieldset>
@@ -59,9 +59,9 @@
 </section>
 <section data-v="4" id="practice">
 <h2>Putting policies into practice</h2>
-<p>A policy can be technically sound and still never be used, because the crew is not available, the priorities differ, or the people affected do not accept how risks and costs are shared.</p>
-<p>Here our technical work meets social science. We study how organizations interpret uncertain evidence and agree on priorities, and we build this into the models. In Rotterdam, we developed a <a href="https://moratodpg.github.io/research.html">planning tool with the municipality</a> for energy retrofits across the city.</p>
-<p class="cap">In the drawing, the same sixty structures are cared for by a crew that can make only a few visits each year.</p>
+<p>An operator may be unable to follow an optimized policy because the crew is too small, or may decide against it because the authority has other priorities.</p>
+<p>With methods from social science, we study how organizations interpret uncertain evidence and set priorities. The findings enter the models as objectives and constraints. In Rotterdam, we developed a <a href="https://moratodpg.github.io/research.html">planning tool with the municipality</a> for energy retrofits of the city's buildings.</p>
+<p class="cap">The same sixty structures are maintained by a crew that can make only a few visits each year.</p>
 <label for="crew">Structures the crew can visit each year</label>
 <input id="crew" type="range" min="0" max="12" step="1" value="2">
 <output id="o2" for="crew"></output>
@@ -75,7 +75,7 @@
 </div>
 <div class="band" id="about">
 <div><h2>About</h2>
-<p>Pablo G. Morato is Tenure-Track Assistant Professor in the Department of the Built Environment at Aalborg University, Denmark. The research combines structural reliability, probabilistic modeling and reinforcement learning to support decisions about infrastructure.</p>
+<p>Pablo G. Morato is Tenure-Track Assistant Professor in the Department of the Built Environment at Aalborg University, Denmark, and works on structural reliability and reinforcement learning for infrastructure management.</p>
 <p><a href="cv.html">Curriculum vitae</a></p></div>
 <div><p><a href="mailto:pgmd@build.aau.dk">pgmd@build.aau.dk</a><br>Fredrik Bajers Vej 7K, 9220 Aalborg, Denmark</p>
 <p><a href="https://github.com/moratodpg">GitHub</a>, <a href="https://orcid.org/0000-0002-2744-0650">ORCID</a>, <a href="https://linkedin.com/in/pablomorato">LinkedIn</a></p></div>

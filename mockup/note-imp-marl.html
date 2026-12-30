@@ -15,14 +15,14 @@
 <main class="post">
 <h1>A shared test for infrastructure management</h1>
 <p class="cap">First posted in June 2023, revised in December 2026. Based on <a href="https://papers.neurips.cc/paper_files/paper/2023/hash/a7a7c0c92f195cce85f99768621ac6c0-Abstract-Datasets_and_Benchmarks.html">a NeurIPS 2023 paper with P. Leroy, J. Pisane, A. Kolios and D. Ernst</a>.</p>
-<p>Multi-agent reinforcement learning is usually tested on games and simulated robots. Inspection and maintenance planning offers a different kind of test: many components, incomplete information about their condition, and consequences that take years to appear. IMP-MARL is an open set of environments that makes such problems available to anyone who develops these methods.</p>
+<p>Multi-agent reinforcement learning is usually tested on games and simulated robots. In inspection and maintenance planning, the condition of the components is only partly known, and a decision can affect the cost many years later. IMP-MARL is an open-source set of environments for testing the methods on this problem.</p>
 <h2>What it contains</h2>
 <p>There are three sets of environments. In the first, a system works as long as enough of its components do. In the second, the initial damage of the components is correlated. The third represents an offshore wind farm, with two agents for each turbine. In every set, an agent manages one component, and a campaign cost can be added that is paid whenever any component is inspected or repaired. The largest environments have 100 agents.</p>
 <h2>What the comparison showed</h2>
 <p>We tested seven reinforcement learning methods against rules based on expert knowledge, with parameters chosen by searching over all combinations. Most of the multi-agent methods performed better than the rules. The results were less consistent with many agents and no campaign cost, and the advantage under a campaign cost was more limited in the environments with fewer than 50 agents.</p>
-<p>The optimal policies are not known for these environments, so the comparison shows which methods do better than current rules, but not how much room for improvement remains.</p>
+<p>The optimal policies are not known for these environments, so we could not measure how far the trained policies are from the optimum.</p>
 <h2>Using it</h2>
-<p>The <a href="https://github.com/moratodpg/imp_marl">code is on GitHub</a>. Its successor, <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>, moves to road networks under a shared budget.</p>
+<p>The <a href="https://github.com/moratodpg/imp_marl">code is on GitHub</a>. Its successor, <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>, covers road networks under a shared budget.</p>
 <p><a href="teaching.html">Back to Teaching</a></p>
 </main>
 <footer>Mock-up for discussion. The text is a draft.</footer>
