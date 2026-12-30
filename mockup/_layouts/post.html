@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }}, Pablo G. Morato</title>
+<meta name="description" content="{{ page.title | escape }}">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<script src="../colours.js"></script>
+</head>
+<body>
+<header><a href="../index.html"><b>Pablo G. Morato</b>, Aalborg University</a>
+<nav aria-label="Main"><a href="../index.html#scale">Research</a><a href="../index.html#papers">Publications</a><a href="../teaching.html">Teaching</a><a href="../cv.html">CV</a><a href="../index.html#about">About</a></nav></header>
+<main class="post">
+<h1>{{ page.title | escape }}</h1>
+<p class="cap">{{ page.date | date: "%B %Y" }}</p>
+{{ content }}
+<p><a href="../teaching.html">Back to Teaching</a></p>
+</main>
+<footer>Mock-up for discussion. The text is a draft.</footer>
+</body>
+</html>

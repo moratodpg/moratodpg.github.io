@@ -1,0 +1,7 @@
+# Settings for GitHub Pages. New posts go in the _posts folder: see _posts/README.md.
+title: Pablo G. Morato
+permalink: /notes/:title.html
+future: true
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}

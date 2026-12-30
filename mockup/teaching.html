@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +24,9 @@
 <li><b>Ship and Offshore Structures</b><span>MSc, University of Liège, 2017 to 2023</span></li>
 </ul>
 <p>Pablo has also co-supervised or collaborated with six PhD and six MSc students in Liège, Delft and Munich.</p>
-<p>Two notes explain published papers: <a href="note-dependent-deterioration.html">Managing structures that deteriorate together</a> and <a href="note-imp-marl.html">A shared test for infrastructure management</a>.</p>
+<h2>Notes</h2>
+<ul class="plain">{% for post in site.posts %}<li><a href="{{ post.url | remove_first: '/' }}">{{ post.title | escape }}</a><br><span>{{ post.date | date: "%B %Y" }}</span></li>
+{% endfor %}</ul>
 </main>
 <footer>Mock-up for discussion. The text is a draft.</footer>
 </body>
