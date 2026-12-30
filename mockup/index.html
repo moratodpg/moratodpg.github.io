@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morato homepage mock-up</title>
-<meta name="claude:search" content="Mock-up of a research homepage built around one computed drawing: sixty structural components over forty years, drawn as black lines on yellow that thicken with risk. Scrolling changes how the drawing is read, and sliders change inspection precision and crew capacity. Followed by publications, a short biography and contact details.">
+<meta name="claude:search" content="Mock-up of a research homepage built around one computed drawing: sixty structures over forty years, drawn as lines that thicken with risk, in three colour options. Scrolling reads it in five ways: scale, evidence, interpretable rules, climate futures and practice, each with a control to try. Followed by publications, a short biography and contact details.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--y:#f5c400;--ink:#14150f;--red:#c8102e;--g:max(20px,4vw)}
+:root{color-scheme:light;--y:#f5f7f7;--ink:#14181b;--red:#d3122e;--fix:#0a5fd0;--alt:#e6eaea;
+--g:max(20px,4vw)}
+:root:has(#c1:checked){--y:#b9d0d4;--ink:#0d2027;--red:#b80d26;--fix:#0047b3;--alt:#a7c2c7}
+:root:has(#c2:checked){color-scheme:dark;--y:#0f2229;--ink:#e8f0f0;--red:#ff6257;--fix:#58b7ff;--alt:#17303a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--y);color:var(--ink);font:18px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1,h2,header,nav,label,output,.cap,.n,figcaption,footer{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 h1,h2{font-weight:560;font-stretch:108%;letter-spacing:-.02em;line-height:1.06;margin:0 0 .6em;text-wrap:balance}
-h1{font-size:clamp(32px,3.3vw,52px)}
+h1{font-size:clamp(30px,2.9vw,46px)}
 h2{font-size:clamp(28px,3vw,44px)}
 p{margin:0 0 1em;max-width:34em}
 header{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;gap:8px 28px;flex-wrap:wrap;padding:18px var(--g);font-size:16px}
@@ -29,11 +32,14 @@ nav a:hover{text-decoration:underline}
 #plate{position:sticky;top:0;height:100svh;margin:0;grid-column:2;grid-row:1}
 #plate canvas{display:block;width:100%;height:100%;cursor:pointer}
 #text{grid-column:1;grid-row:1;padding-left:var(--g);padding-right:3vw}
-#text section{min-height:125svh;padding:18svh 0 10svh;display:flex;flex-direction:column;justify-content:center}
+#text section{min-height:125svh;padding:16svh 0 14svh;display:flex;flex-direction:column;justify-content:center}
 #text section:first-child{min-height:100svh;padding-top:90px}
+.toc{line-height:1.7}sup{font-size:.7em;line-height:0}.cap{margin-top:8px}
 .cap{font-size:15px;line-height:1.5;max-width:30em}
 label{display:block;font-size:15px;font-weight:600;margin-top:14px}
 input{display:block;width:100%;max-width:22em;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
+fieldset{border:0;margin:14px 0 0;padding:0}legend{font:600 15px Archivo,Arial,sans-serif;padding:0}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:400;cursor:pointer}fieldset input{width:20px;height:20px}
 output{display:block;font-size:15px;min-height:3em;max-width:30em}
 .band{padding:clamp(56px,8vw,120px) var(--g)}
 #papers ol,#notebook ol{list-style:none;margin:0;padding:0}
@@ -42,12 +48,13 @@ output{display:block;font-size:15px;min-height:3em;max-width:30em}
 #papers li p,#notebook li p{margin:0}
 #papers .v,#notebook .v{font-size:16px;line-height:1.5}
 #papers li a,#notebook li p:nth-child(2){font-weight:600}
-#notebook{background:#e4e7e3}#notebook ol{margin-top:36px}
-#about{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 6vw}
-#about :focus-visible{outline-color:#fff}
+#notebook{background:var(--alt)}#notebook ol{margin-top:36px}
+#about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 6vw}
+#pick{display:flex;align-items:center;gap:0 14px;margin:-11px 0 -11px auto;padding:0;font:14px Archivo,Arial,sans-serif}#pick label{min-height:44px;gap:6px;font-size:14px}#pick input{width:16px;height:16px;margin:0}
 footer{padding:18px var(--g);font-size:14px}
 @media(max-width:820px){
  body{font-size:17px}
+ #pick{margin:-8px 0}
  header{position:static;background:var(--y);padding-bottom:6px}
  #work{display:block}
  #plate{height:46svh;z-index:2;background:var(--y);border-bottom:1px solid var(--ink)}
@@ -61,37 +68,62 @@ footer{padding:18px var(--g);font-size:14px}
 </head>
 <body>
 <header><a href="#top"><b>Pablo G. Morato</b>, Aalborg University</a>
-<nav aria-label="Main"><a href="#scale">Research</a><a href="#papers">Publications</a><a href="#notebook">Notebook</a><a href="#about">About</a></nav></header>
+<nav aria-label="Main"><a href="#scale">Research</a><a href="#papers">Publications</a><a href="#notebook">Notebook</a><a href="#about">About</a></nav>
+<fieldset id="pick" aria-label="Compare colours, mock-up only"><label><input type="radio" name="c" id="c0" checked>White</label><label><input type="radio" name="c" id="c1">Sea</label><label><input type="radio" name="c" id="c2">Night</label></fieldset>
+</header>
 <main id="top">
 <div id="work">
 <figure id="plate"><canvas id="cv" role="img" aria-label="Sixty horizontal lines, one per structural component, over forty years. Lines thicken as the probability of failure grows, rings mark inspections, and lines become thin again after repair."></canvas></figure>
 <div id="text">
 <section data-v="0">
 <h1>How can society make sound decisions about the physical world when the evidence is never complete?</h1>
-<p class="cap">The drawing follows sixty structures for forty years. A line thickens as the chance of failure grows. A ring is an inspection, a white bar is a repair, and a red dot is a failure nobody saw coming in time. It is computed in your browser by a small model made for this page.</p>
+<p>We develop methods for deciding when to inspect, repair, reinforce or replace the structures that society depends on, and for judging how far the available evidence can be trusted.</p>
+<p class="toc"><a href="#scale">Managing infrastructure at scale</a><br><a href="#evidence">What evidence is enough?</a><br><a href="#learned">What has the policy learned?</a><br><a href="#climate">Deciding under an uncertain climate</a><br><a href="#practice">Putting policies into practice</a></p>
+<p class="cap">The drawing follows sixty structures for forty years. A line thickens as the chance of failure grows. A ring is an inspection, a blue bar is a repair, and a red dot is a failure. It is computed in your browser by a small model made for this page.</p>
 </section>
 <section data-v="0" id="scale">
-<h2>Infrastructure management at scale</h2>
-<p>Bridges, wind farms and buildings should be cared for according to their real condition, across whole networks and over their whole lives. Today much of that work still follows fixed schedules, one structure at a time.</p>
-<p>Nobody sees the true condition of a wind farm or a bridge network. There are occasional inspections, a limited budget, and components that age together because they share the same sea or the same traffic. The number of possible plans grows exponentially with every component added.</p>
-<p>We let many agents learn the plan together. On deteriorating structural systems, this approach <a href="https://doi.org/10.1016/j.ress.2023.109144">improved on heuristic strategies by over 20%</a>.</p>
-<p>Splitting the decisions has a price, and we measured it. With four components, agents average <a href="https://arxiv.org/abs/2603.11884">0.3% from the near-optimal plan</a> when the system needs all four to work, and 10.3% when any one of them is enough.</p>
-<p>The test environments are open, so others can try to do better: <a href="https://github.com/moratodpg/imp_marl">IMP-MARL</a> and, more recently, <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>.</p>
+<h2>Managing infrastructure at scale</h2>
+<p>The foundations of an offshore wind farm contain many welded joints, and fatigue cracks grow in them at rates that can only be estimated. Each year the operator has to choose which joints to inspect, which to repair and which to leave, and every choice affects the years that follow. Road networks and building stocks raise the same question with other kinds of damage.</p>
+<p>The difficulty is size. Suppose the condition of one joint is described by 930 possible states, as in one of our studies. Ten joints together then have about 5 × 10<sup>29</sup>. Practice copes by fixing simple rules in advance, such as equal intervals between inspections. We formulate the problem so that it grows in proportion to the number of components, and train one agent per component to reduce the cost and risk of the whole system.</p>
+<p>For a system of ten components, the resulting plans cost <a href="https://doi.org/10.1016/j.ress.2023.109144">9.7% to 21.9% less over the life cycle</a> than optimized inspection rules. For a steel offshore frame, the reduction was 20.1% to 22.8%. Dividing the decision among agents has a price, however. On four-component systems, where a near-optimal plan can be computed for comparison, <a href="https://arxiv.org/abs/2603.11884">decentralized plans cost 0.3% more on average</a> when every component was essential, and 10.3% more when any one of them was enough.</p>
+<p>Two open benchmarks, <a href="https://github.com/moratodpg/imp_marl">IMP-MARL</a> and <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>, let other groups work on these problems. IMP-act includes transport networks managed by up to 178 agents.</p>
 </section>
 <section data-v="1" id="evidence">
 <h2>What evidence is enough?</h2>
-<p>A better material should not wait decades because nobody can say when it has been tested enough.</p>
-<p>This is one line from the drawing, opened up. The dark band is what we believe about its damage. It widens with time and narrows with each inspection.</p>
-<p>A new material poses the same problem before it enters service, with less history to lean on. There are few tests, and part of the evidence may come from a machine learning model. We work on how to qualify materials and components in that situation, and on <a href="https://arxiv.org/abs/2507.04929">choosing which data to pay for</a> when the budget is fixed.</p>
+<p>A structural component enters service only after someone has judged that enough is known about it. For a familiar steel, that judgement rests on decades of tests and standards. For a new material there may be only a handful of tests. For a component taken from an old structure to be used again, the original records may be missing and its loading history unknown.</p>
+<p>Testing until no doubt remains is rarely affordable, and asking for the same evidence in every case keeps good materials and reusable components out of use. We treat qualification as a decision that weighs what one more test would tell us, what it costs, and what could go wrong if the component were accepted today. The same reasoning applies to machine learning models, whose predictions can stand in for some tests only when we know how far to trust them.</p>
+<p>Part of this work concerns the choice of data. In <a href="https://arxiv.org/abs/2507.04929">ConBatch-BAL</a>, we select which observations to collect, a batch at a time, when the budget is limited.</p>
+<p class="cap">In the drawing, one structure is enlarged. The dark band covers the damage we consider plausible, and the line inside it is the middle estimate. The band widens while nothing is measured and narrows after an inspection.</p>
 <label for="noise">Precision of each inspection</label>
 <input id="noise" type="range" min="0" max="10" step="1" value="7">
 <output id="o1" for="noise"></output>
 </section>
-<section data-v="2" id="practice">
-<h2>From a policy to a practice</h2>
-<p>A good policy is one that an operator can carry out, a regulator can accept and the public can question.</p>
-<p>A computed plan assumes that somebody can carry it out. In reality there are crews, seasons, contracts, regulations and people who have to trust the advice. We bring engineering and social science together to find out what makes a technical policy usable.</p>
-<p>In Rotterdam, that meant building a <a href="https://moratodpg.github.io/research.html">retrofit planning tool with the municipality</a>, for a whole city's building stock.</p>
+<section data-v="2" id="learned">
+<h2>What has the policy learned?</h2>
+<p>A policy trained by multi-agent reinforcement learning is a set of neural networks. It can outperform the rules that engineers use today and still offer no reason for a particular decision. That is a practical obstacle, because an operator will hesitate to postpone a repair on the advice of a system that cannot be questioned. It also hides whatever the policy has discovered about the problem.</p>
+<p>We look for the structure inside these policies, including short symbolic rules that an engineer can read, check and correct.</p>
+<p>We also study how agents come to work together. In <a href="https://doi.org/10.1016/j.ress.2023.109144">one study</a> they were given no rule for coordination. When each inspection campaign carried a fixed cost, they learned to group the work, most often inspecting eight of the ten components in the same year. Without that cost, they usually inspected one or two. In <a href="https://arxiv.org/abs/2603.11884">another</a>, agents in charge of redundant components drifted out of step, because each had to infer the timing from its own beliefs.</p>
+<p class="cap">In the drawing, every decision has moved to the point where it was taken, given the years since the last repair and the estimated damage. Rings are inspections and dots are years without one. The shaded area is a short rule fitted to reproduce them.</p>
+<label for="rule">Conditions the rule may use</label>
+<input id="rule" type="range" min="1" max="5" step="2" value="1">
+<output id="o3" for="rule"></output>
+</section>
+<section data-v="3" id="climate">
+<h2>Deciding under an uncertain climate</h2>
+<p>Much of the infrastructure built or repaired today will still be in use in the second half of the century. The conditions it will meet depend on future emissions, on the response of the climate and on local effects, and there is no agreed way to assign probabilities to them. This is known as deep uncertainty, and it weakens any method that optimizes for a single expected future.</p>
+<p>We are developing ways to decide under these conditions. Some choices, such as the size of a foundation, are hard to reverse. Others, such as monitoring or upgrading in stages, cost something now and leave room to respond later. We want to know how much that flexibility is worth, and which observations should prompt a change of plan.</p>
+<p class="cap">In the drawing, twelve structures share the same first twelve years and then enter five futures, in which damage accelerates at different rates. The two plans below need about the same number of repairs in the mildest future.</p>
+<fieldset><legend>After year 12</legend>
+<label><input type="radio" name="plan" id="fixed" value="1" checked> Follow a fixed schedule</label>
+<label><input type="radio" name="plan" id="adapt" value="0"> Adapt to each inspection</label></fieldset>
+<output id="o4"></output>
+</section>
+<section data-v="4" id="practice">
+<h2>Putting policies into practice</h2>
+<p>A plan that is optimal in a model can still fail in an organization. The inspection vessel may already be booked, the contract may reward the wrong thing, the regulator may need a justification that the model does not provide, and the people who live with the consequences may weigh the risks differently.</p>
+<p>We therefore work across engineering and the social sciences, to understand how these decisions are made, who answers for them, and what a policy needs before it is adopted. What we learn returns to the models as constraints, objectives and requirements on how a recommendation is explained.</p>
+<p>In Rotterdam, we developed a <a href="https://moratodpg.github.io/research.html">planning tool with the municipality</a> for energy retrofits across the city's building stock. Its models report how certain they are about their predictions.</p>
+<p class="cap">In the drawing, the same sixty structures are cared for by a crew that can make only a few visits each year.</p>
 <label for="crew">Structures the crew can visit each year</label>
 <input id="crew" type="range" min="0" max="12" step="1" value="2">
 <output id="o2" for="crew"></output>
@@ -105,7 +137,7 @@ footer{padding:18px var(--g);font-size:14px}
 </div>
 <div class="band" id="notebook">
 <h2>Notebook</h2>
-<p>Teaching lives here as short essays, each with a small model to play with. A course becomes a path through them, open to anyone.</p>
+<p>Course material usually stays behind a university login. Here, each course becomes a series of short essays with a small model that readers can change, written for students and open to everyone else.</p>
 <ol id="notes"></ol>
 </div>
 <div class="band" id="about">
@@ -120,7 +152,7 @@ footer{padding:18px var(--g);font-size:14px}
 <script>
 {
 const P=[
-[2026,"IMP-act: JAX-Accelerated Multi-Agent Reinforcement Learning Benchmarks for Scaling Infrastructure Management Planning","https://arxiv.org/abs/2612.32677","Preprint"],
+[2026,"IMP-act: JAX-Accelerated Multi-Agent Reinforcement Learning Benchmarks for Scaling Infrastructure Management Planning","https://arxiv.org/abs/2612.32677","Preprint. Led by D. Hettegger"],
 [2026,"The price of decentralization in managing engineering systems through multi-agent reinforcement learning","https://arxiv.org/abs/2603.11884","Preprint. With P. Bhustali, K. G. Papakonstantinou and C. P. Andriotis"],
 [2025,"ConBatch-BAL: Batch Bayesian Active Learning under Budget Constraints","https://arxiv.org/abs/2507.04929","Preprint. With C. P. Andriotis and S. Khademi"],
 [2024,"Farm-Wide Virtual Load Monitoring for Offshore Wind Structures via Bayesian Neural Networks","https://doi.org/10.1177/14759217231195671","Structural Health Monitoring. Led by N. Hlaing"],
@@ -137,7 +169,7 @@ const Q=[["Essay","How many measurements before you trust an average?","Data Ana
 document.getElementById('notes').innerHTML=Q.map(p=>`<li><span class="n">${p[0]}</span><p>${p[1]}</p><p class="v">${p[2]}</p></li>`).join('');
 /* Toy model: damage = rate * age, failure at 1. The rate is unknown and
    inferred on a grid from noisy inspections and from survival. */
-const N=60,T=40,K=121,LM=Math.log(1/40),S=.42,THR=.012;
+const N=60,T=40,K=121,LM=Math.log(1/40),S=.42,THR=.012,SP=12,FU=[0,.015,.03,.045,.06],AGE=34;
 const grid=[...Array(K)].map((_,i)=>Math.exp(LM+S*(i/(K-1)*7-3.5)));
 const prior=(()=>{const w=grid.map((_,i)=>Math.exp(-((i/(K-1)*7-3.5)**2)/2)),s=w.reduce((a,b)=>a+b);return w.map(x=>x/s)})();
 const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -145,97 +177,136 @@ const norm=r=>Math.sqrt(-2*Math.log(1-r()))*Math.cos(6.283185*r());
 const nrm=w=>{let s=0;for(const x of w)s+=x;return s>1e-300?w.map(x=>x/s):prior.slice()};
 const pf=(b,a)=>{let s=0;for(let i=0;i<K;i++)if(grid[i]*(a+1)>=1)s+=b[i];return s};
 const qt=(b,q)=>{let s=0;for(let i=0;i<K;i++){if(s+b[i]>=q){const f=(q-s)/b[i],h=S*7/(K-1);return grid[i]*Math.exp(h*(f-.5))}s+=b[i]}return grid[K-1]};
-function run(seed,crew,sd,keep){
- const C=[...Array(N)].map((_,i)=>{const r=rng(seed*1000+i),age=Math.floor(r()*16);let rate;do rate=Math.exp(LM+S*norm(r));while(rate*age>=.95);return{r,rate,b:nrm(prior.map((w,k)=>grid[k]*age>=1?0:w)),age,p:[],ev:[],q:[]}});
+function run(seed,crew,sd,keep,n=N,fu=0,fixed=0){
+ const C=[...Array(n)].map((_,i)=>{const r=rng(seed*1000+i),age=Math.floor(r()*16);let rate;do rate=Math.exp(LM+S*norm(r));while(rate*age>=.95);return{r,rate,d:rate*age,pts:[],b:nrm(prior.map((w,k)=>grid[k]*age>=1?0:w)),age,p:[],ev:[],q:[]}});
  let ins=0,rep=0,fail=0;
  for(let t=0;t<T;t++){
-  const pr=C.map(c=>pf(c.b,c.age)),due=new Set(pr.map((p,i)=>[p,i]).filter(x=>x[0]>THR).sort((a,b)=>b[0]-a[0]).slice(0,crew).map(x=>x[1]));
+  const pr=C.map(c=>pf(c.b,c.age)),sched=fixed&&t>=SP,due=new Set(sched?[]:pr.map((p,i)=>[p,i]).filter(x=>x[0]>THR).sort((a,b)=>b[0]-a[0]).slice(0,crew).map(x=>x[1]));
   C.forEach((c,i)=>{
    const e=norm(c.r),nr=Math.exp(LM+S*norm(c.r));
    c.p.push(pr[i]);
+   if(sched&&c.age>=fixed){rep++;c.ev.push({t,k:'r'});c.b=prior.slice();c.age=0;c.d=0;c.rate=nr}
+   if(keep&&c.age>0)c.pts.push([t,c.age,qt(c.b,.5)*c.age,due.has(i)?1:0]);
    if(keep)c.q.push([.05,.5,.95].map(q=>Math.min(1.15,qt(c.b,q)*c.age)));
    if(due.has(i)&&c.age>0){
-    ins++;const m=c.rate*c.age*Math.exp(sd*e);
+    ins++;const m=c.d*Math.exp(sd*e);
     c.b=nrm(c.b.map((w,k)=>w*Math.exp(-((Math.log(m/(grid[k]*c.age))/sd)**2)/2)));
     const fix=pf(c.b,c.age)>THR;c.ev.push({t,k:fix?'r':'i',m,q:[.05,.5,.95].map(q=>Math.min(1.15,qt(c.b,q)*c.age))});
-    if(fix){rep++;c.b=prior.slice();c.age=0;c.rate=nr}
+    if(fix){rep++;c.b=prior.slice();c.age=0;c.d=0;c.rate=nr}
    }
-   c.age++;
-   if(c.rate*c.age>=1){fail++;c.ev.push({t:t+1,k:'f'});c.b=prior.slice();c.age=0;c.rate=nr}
+   c.age++;c.d+=c.rate*(1+fu*Math.max(0,t-SP));
+   if(c.d>=1){fail++;c.ev.push({t:t+1,k:'f'});c.b=prior.slice();c.age=0;c.d=0;c.rate=nr}
    else c.b=nrm(c.b.map((w,k)=>grid[k]*c.age>=1?0:w));
   });
  }
  return{C,ins,rep,fail}
 }
 const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const INK='#14150f',RED='#c8102e';
-let view=0,f=0,sel=-1,sim,W=0,H=0,raf=0;
+let INK,RED,BG,FIX;const paint=()=>{const c=getComputedStyle(document.documentElement),v=n=>c.getPropertyValue(n).trim();INK=v('--ink');RED=v('--red');BG=v('--y');FIX=v('--fix')};paint();
+let view=0,f=0,w=[0,0],fut,tree,pts,sel=-1,sim,W=0,H=0,raf=0;
 const sdOf=()=>.62*Math.pow(.8,+$('noise').value);
 const avg=(crew,sd)=>{let a=0,b=0,n=30;for(let s=1;s<=n;s++){const r=run(s+50,crew,sd);a+=r.fail;b+=r.ins}return[a/n,b/n]};
 function calc(){
- const crew=view==2?+$('crew').value:8,sd=view==1?sdOf():.13;
+ const crew=view==4?+$('crew').value:8,sd=view==1?sdOf():.13;
  sim=run(7,crew,sd,true);
+ if(view==2||!pts){const s8=view==2?sim:run(7,8,.13,true);pts=s8.C.flatMap((c,i)=>c.pts.map(p=>[i,...p]));fit()}
+ if(view==3||!fut)fut=FU.map(u=>run(11,12,.13,true,12,u,$('fixed').checked?AGE:0));
  if(sel<0)sel=sim.C.map((c,i)=>[c.ev.filter(e=>e.k=='i').length*2+c.ev.filter(e=>e.k=='r').length-9*c.ev.filter(e=>e.k=='f').length-Math.abs(i-30)/60,i]).sort((a,b)=>b[0]-a[0])[0][1];
 }
 function read(){
  if(view==1){const[a,b]=avg(8,sdOf());$('o1').textContent=`Across 30 simulated histories, this precision needs ${b.toFixed(0)} inspections and leaves ${a.toFixed(1)} failures on average. Select another line in the drawing to open it.`}
- if(view==2){const c=+$('crew').value,[a]=avg(c,.13);$('o2').textContent=`${c} ${c==1?'visit':'visits'} a year: ${a.toFixed(1)} failures on average in 40 years, across 30 simulated histories.`}
+ if(view==2){const v=pts.filter(p=>p[4]),o=pts.filter(p=>!p[4]),h=q=>q.filter(p=>say(p)==p[4]).length/q.length*100,a=tree.cut;
+  $('o3').textContent=`${tree.n==1?`Visit when ${a.j==3?'estimated damage':'time since repair'} passes ${a.j==3?a.c.toFixed(2):Math.round(a.c)+' years'}. This one line`:`With ${tree.n} conditions, the rule`} agrees with ${h(v).toFixed(0)}% of the visits and ${h(o).toFixed(0)}% of the years left alone.`}
+ if(view==3){const x=$('fixed').checked,z=u=>{let a=0,b=0,n=100;for(let s=1;s<=n;s++){const q=run(s+90,12,.13,false,12,u,x?AGE:0);a+=q.fail;b+=q.rep}return[a/n,b/n]},[a,b]=z(FU[0]),[c,d]=z(FU[4]);
+  $('o4').textContent=`Mildest future: ${a.toFixed(1)} failures and ${b.toFixed(1)} repairs. Harshest: ${c.toFixed(1)} failures and ${d.toFixed(1)} repairs. Averages of 100 simulated histories.`}
+ if(view==4){const c=+$('crew').value,[a]=avg(c,.13);$('o2').textContent=`${c} ${c==1?'visit':'visits'} a year: ${a.toFixed(1)} failures on average in 40 years, across 30 simulated histories.`}
 }
+/* A small decision tree fitted to the decisions, grown one split at a time */
+function fit(){
+ const m=+$('rule').value,nv=pts.filter(p=>p[4]).length,wv=(pts.length-nv)/nv,gi=q=>{let a=0,b=0;for(const p of q)p[4]?a+=wv:b++;return a+b?2*a*b/(a+b):0};
+ const best=q=>{let o={g:0};for(const j of[2,3]){const u=[...q].sort((a,b)=>a[j]-b[j]);let A=0,B=0,a=0,b=0;for(const p of u)p[4]?A+=wv:B++;const G=A+B?2*A*B/(A+B):0;
+   u.forEach((p,i)=>{p[4]?a+=wv:b++;if(i<u.length-1&&u[i+1][j]>p[j]){const c=A-a,d=B-b,g=G-2*a*b/(a+b)-2*c*d/(c+d);if(g>o.g+1e-9)o={g,j,c:(p[j]+u[i+1][j])/2}}})}return o};
+ const leaf=(q,box)=>{let a=0,b=0;for(const p of q)p[4]?a+=wv:b++;return{q,box,y:a>b?1:0,s:best(q)}};
+ let L=[leaf(pts,[0,0,99,9])],cut=null,n=0;
+ for(;n<m;n++){const l=L.reduce((a,b)=>b.s.g>a.s.g?b:a);if(!l.s.g)break;cut=cut||l.s;const{j,c}=l.s,k=j-2,A=[...l.box],B=[...l.box];A[k+2]=c;B[k]=c;L=L.filter(x=>x!=l).concat(leaf(l.q.filter(p=>p[j]<=c),A),leaf(l.q.filter(p=>p[j]>c),B))}
+ tree={L,cut,n}
+}
+const say=p=>tree.L.find(l=>p[2]>l.box[0]&&p[2]<=l.box[2]&&p[3]>l.box[1]&&p[3]<=l.box[3])?.y??0;
 const geo=()=>{const m=W<560?16:34,top=W<560?18:70,bot=H-(W<560?30:56);return{l:m,r:W-m,top,bot}};
 function rows(){
  const{top,bot}=geo(),h=bot-top,u=h/N,big=u+(h*.8-u)*f,o=(h-big)/(N-1);let y=top;
  return sim.C.map((_,i)=>{const z=i==sel?big:o,a=y;y+=z;return[a,z]})
 }
+function line(c,yy,z,X,al,from){
+ if(al<=.01)return;
+ const h=p=>.35+Math.min(1,Math.sqrt(p/.05))*z*.44;
+ g.globalAlpha=al;g.fillStyle=INK;g.beginPath();const o=[];
+ c.p.forEach((p,t)=>{if(t<(from||0))return;const v=h(p),fx=c.ev.find(e=>e.t==t&&e.k!='i');o.push([X(t),yy(t),v]);if(fx)o.push([X(t)+.5,yy(t),h(0)]);if(from!=null&&t<26){const a=fx?h(0):v,b=h(c.p[Math.min(T-1,t+1)]);for(let q=1;q<6;q++)o.push([X(t+q/6),yy(t+q/6),a+(b-a)*q/6])}});
+ o.push([X(T),yy(T),h(c.p[T-1])]);
+ o.forEach(([x,y,v],k)=>k?g.lineTo(x,y-v):g.moveTo(x,y-v));o.reverse().forEach(([x,y,v])=>g.lineTo(x,y+v));g.fill();
+ c.ev.forEach(e=>{if(e.t<(from||0))return;const x=X(e.t),y=yy(e.t);
+  if(e.k=='i'){g.beginPath();g.arc(x,y,Math.max(1.2,Math.min(4,z*.36)),0,7);g.fillStyle=BG;g.fill();g.lineWidth=1.2;g.strokeStyle=INK;g.stroke()}
+  if(e.k=='r'){g.fillStyle=FIX;g.fillRect(x-2,y-z*.5,4,z)}
+  if(e.k=='f'){g.beginPath();g.arc(x,y,Math.max(1.6,Math.min(5.5,z*.5)),0,7);g.fillStyle=RED;g.fill()}
+ });
+}
+function cloud(k){ /* decisions fly from their line to the place they were taken */
+ const{l,r,top,bot}=geo(),A=a=>l+(r-l)*Math.min(a,40)/40,D=d=>bot-(bot-top)*Math.min(d,1),u=(bot-top)/N;
+ g.globalAlpha=k*k*.17;g.fillStyle=INK;
+ for(const{box:b,y}of tree.L)if(y)g.fillRect(A(b[0]),D(b[3]),A(b[2])-A(b[0]),D(b[1])-D(b[3]));
+ g.globalAlpha=Math.min(1,k*3);
+ for(const[i,t,a,d,v]of pts){if(a>40)continue;const x0=l+(r-l)*t/T,y0=top+(i+.5)*u,x=x0+(A(a)-x0)*k,y=y0+(D(d)-y0)*k;
+  g.beginPath();if(v){g.arc(x,y,4,0,7);g.fillStyle=BG;g.fill();g.lineWidth=1.6;g.strokeStyle=INK;g.stroke()}else{g.arc(x,y,1.3,0,7);g.fillStyle=INK;g.fill()}}
+ g.globalAlpha=k;g.fillStyle=INK;g.fillText('Failure',l,top-6);g.fillText('Estimated damage',l,top+(bot-top)*.5);
+}
+function futures(k){ /* one shared past, five futures */
+ const{l,r,top,bot}=geo(),X=t=>l+(r-l)*t/T,H=bot-top,gap=H*.045,bh=(H-4*gap)/5,z=bh/12,mid=top+H/2-bh/2;
+ fut.forEach((F,s)=>{const y0=top+s*(bh+gap),e=t=>{const u=Math.min(1,Math.max(0,(t-SP)/9))*k;return u*u*(3-2*u)};
+  F.C.forEach((c,i)=>line(c,t=>mid+(y0-mid)*e(t)+(i+.5)*z,z,X,k,s==2?0:SP))});
+ g.globalAlpha=k;g.fillStyle=INK;g.fillText('Mildest future',l,top+12);g.fillText('Harshest future',l,bot-6);
+}
 function draw(){
  const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
  const{l,r,top,bot}=geo(),X=t=>l+(r-l)*t/T,R=rows();
  g.font='500 14px Archivo, Arial, sans-serif';g.textBaseline='alphabetic';
- sim.C.forEach((c,i)=>{
-  const[a,z]=R[i],y=a+z/2,me=i==sel,al=me?1-f:1;if(al<=0.01)return;
-  const w=p=>.35+Math.min(1,Math.sqrt(p/.09))*z*.46;
-  g.globalAlpha=al;g.fillStyle=INK;g.beginPath();
-  const top_=[],low=[];
-  c.p.forEach((p,t)=>{const fx=c.ev.find(e=>e.t==t&&e.k!='i'),v=w(p);top_.push([X(t),v]);if(fx)top_.push([X(t)+.5,w(0)])});
-  top_.push([X(T),w(c.p[T-1])]);
-  top_.forEach(([x,v],k)=>k?g.lineTo(x,y-v):g.moveTo(x,y-v));
-  top_.reverse().forEach(([x,v])=>g.lineTo(x,y+v));g.fill();
-  c.ev.forEach(e=>{const x=X(e.t);
-   if(e.k=='i'){g.beginPath();g.arc(x,y,Math.max(1.2,Math.min(4,z*.36)),0,7);g.fillStyle='#f5c400';g.fill();g.lineWidth=1.2;g.strokeStyle=INK;g.stroke()}
-   if(e.k=='r'){g.fillStyle='#fff';g.fillRect(x-1.5,y-z*.5,3,z)}
-   if(e.k=='f'){g.beginPath();g.arc(x,y,Math.max(1.6,Math.min(5.5,z*.5)),0,7);g.fillStyle=RED;g.fill()}
-  });
- });
+ const base=(1-w[0])*(1-w[1]);
+ if(base>.01)sim.C.forEach((c,i)=>{const[a,z]=R[i];line(c,()=>a+z/2,z,X,base*(i==sel?1-f:1))});
+ g.globalAlpha=1;
+ if(w[0]>.01)cloud(w[0]);
+ if(w[1]>.01)futures(w[1]);
  g.globalAlpha=1;
  if(f>.01){ /* the selected component, opened */
   const c=sim.C[sel],[a,z]=R[sel],y0=a+z-10,Y=v=>y0-v/1.15*(z-24);
-  g.globalAlpha=f;
+  g.globalAlpha=f*base;
   let seg=[];const segs=[seg];
   c.q.forEach((q,t)=>{seg.push([t,q]);const e=c.ev.find(e=>e.t==t&&e.k!='f'),x=c.ev.find(e=>e.t==t+1&&e.k=='f');
    if(e){seg.push([t,e.q]);if(e.k=='r'){seg=[[t,[0,0,0]]];segs.push(seg)}}
    if(x){seg=[];segs.push(seg)}});
   segs.forEach(s=>{if(s.length<2)return;
    g.beginPath();s.forEach(([t,q],k)=>k?g.lineTo(X(t),Y(q[2])):g.moveTo(X(t),Y(q[2])));[...s].reverse().forEach(([t,q])=>g.lineTo(X(t),Y(q[0])));g.fillStyle=INK;g.fill();
-   g.beginPath();s.forEach(([t,q],k)=>k?g.lineTo(X(t),Y(q[1])):g.moveTo(X(t),Y(q[1])));g.strokeStyle='#f5c400';g.lineWidth=2;g.stroke()});
+   g.beginPath();s.forEach(([t,q],k)=>k?g.lineTo(X(t),Y(q[1])):g.moveTo(X(t),Y(q[1])));g.strokeStyle=BG;g.lineWidth=2;g.stroke()});
   c.ev.forEach(e=>{const x=X(e.t);
-   if(e.k=='r'){g.fillStyle='#fff';g.fillRect(x-2,Y(1.1),4,Y(0)-Y(1.1))}
-   if(e.k!='f'){g.beginPath();g.arc(x,Y(Math.min(1.1,e.m)),5.5,0,7);g.fillStyle='#f5c400';g.fill();g.lineWidth=2;g.strokeStyle=INK;g.stroke()}
+   if(e.k=='r'){g.fillStyle=FIX;g.fillRect(x-2,Y(1.1),4,Y(0)-Y(1.1))}
+   if(e.k!='f'){g.beginPath();g.arc(x,Y(Math.min(1.1,e.m)),5.5,0,7);g.fillStyle=BG;g.fill();g.lineWidth=2;g.strokeStyle=INK;g.stroke()}
    else{g.beginPath();g.arc(x,Y(1),7,0,7);g.fillStyle=RED;g.fill()}});
   g.setLineDash([5,5]);g.lineWidth=1.5;g.strokeStyle=RED;g.beginPath();g.moveTo(l,Y(1));g.lineTo(r,Y(1));g.stroke();g.setLineDash([]);
   g.fillStyle=INK;g.fillText('Damage at failure',l,Y(1)-7);
   g.globalAlpha=1;
  }
- g.fillStyle=INK;for(const t of[0,10,20,30,40]){g.textAlign=t==0?'left':t==40?'right':'center';g.fillText(t==0?'Year 0':t,X(t),bot+20)}g.textAlign='left';
+ g.fillStyle=INK;for(const t of[0,10,20,30,40]){g.textAlign=t==0?'left':t==40?'right':'center';g.fillText(t==0&&w[0]<.5?'Year 0':t,X(t),bot+20)}g.textAlign='left';
+ if(w[0]>.5&&W>560)g.fillText('Years since new or repaired',l,bot+42);
 }
-function go(){cancelAnimationFrame(raf);const to=view==1?1:0,from=f,t0=performance.now();
- if(calm||from==to){f=to;draw();return}
- const st=n=>{const u=Math.min(1,Math.max(0,(n-t0)/900)),e=u<.5?4*u**3:1-((2-2*u)**3)/2;f=from+(to-from)*e;draw();if(u<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+function go(){cancelAnimationFrame(raf);const to=[1,2,3].map(v=>+(view==v)),from=[f,...w],t0=performance.now(),set=e=>{[f,w[0],w[1]]=from.map((a,i)=>a+(to[i]-a)*e);draw()};
+ if(calm||from.every((a,i)=>a==to[i])){set(1);return}
+ const st=n=>{const u=Math.min(1,Math.max(0,(n-t0)/1000)),e=u<.5?4*u**3:1-((2-2*u)**3)/2;set(e);if(u<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
 const size=()=>{const b=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=b.width;H=b.height;cv.width=W*d;cv.height=H*d;draw()};
 calc();
 const ro=new ResizeObserver(size);ro.observe(cv);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=+e.target.dataset.v;if(v!=view){view=v;calc();read();go()}}}),{rootMargin:'-55% 0px -44% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const v=+e.target.dataset.v;if(v!=view){view=v;calc();go();setTimeout(read,60)}}}),{rootMargin:'-55% 0px -44% 0px'});
 document.querySelectorAll('#text section').forEach(s=>io.observe(s));
-for(const i of['noise','crew'])$(i).addEventListener('input',()=>{view=i=='crew'?2:1;calc();read();go()});
-cv.addEventListener('click',e=>{const y=e.offsetY,k=rows().findIndex(([a,z])=>y>=a&&y<a+z);if(k>=0){sel=k;draw()}});
+for(const[i,v]of Object.entries({noise:1,rule:2,fixed:3,adapt:3,crew:4}))$(i).addEventListener('input',()=>{view=v;calc();read();go()});
+for(const i of['c0','c1','c2'])$(i).addEventListener('input',()=>{paint();draw()});
+cv.addEventListener('click',e=>{const y=e.offsetY,k=rows().findIndex(([a,z])=>y>=a&&y<a+z);if(k>=0&&view!=2&&view!=3){sel=k;draw()}});
 document.fonts?.ready.then(draw);
 
 }
