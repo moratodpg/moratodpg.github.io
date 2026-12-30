@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing structures that deteriorate together</title>
+<meta name="description" content="A note on inference and decision-making for dependent deteriorating systems.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="colours.js"></script>
+</head>
+<body>
+<header><a href="index.html"><b>Pablo G. Morato</b>, Aalborg University</a>
+<nav aria-label="Main"><a href="index.html#scale">Research</a><a href="index.html#papers">Publications</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a href="index.html#about">About</a></nav></header>
+<main class="post">
+<h1>Managing structures that deteriorate together</h1>
+<p class="cap">First posted in February 2023, revised in December 2026. Based on <a href="https://doi.org/10.1016/j.ress.2023.109144">a paper with C. P. Andriotis, K. G. Papakonstantinou and P. Rigo</a>.</p>
+<p>Welded joints in the same offshore structure often share their loads and their manufacturing. When a fatigue crack is found in one joint, the others become more suspect, even if nobody has looked at them. Many maintenance planning methods ignore this and treat each component as independent, because the full problem quickly becomes too large to solve.</p>
+<h2>Keeping the problem tractable</h2>
+<p>We describe the condition of one component by 930 states, which combine crack depth and deterioration rate. Ten components described jointly would need 930<sup>10</sup> states. We instead let the components depend on a small number of shared random variables. Once those are known, the components can be treated separately, and the most general case we studied needs about 6 × 10<sup>7</sup> states. The shared variables also carry information: a crack detected in one component raises the estimated failure probability of the others.</p>
+<h2>Learning when to inspect and repair</h2>
+<p>Each component is assigned an agent, a neural network that chooses between inspection, repair and no action. During training, a single critic evaluates the whole system, so the agents learn from the total cost and the risk of system failure.</p>
+<h2>What we found</h2>
+<p>We compared the learned policies with heuristic rules whose parameters had been optimized. In a system that needs nine of its ten components, life-cycle costs were 9.7% to 21.9% lower. In a steel frame with 22 fatigue-critical locations, they were 20.1% to 22.8% lower. In the first system, the difference was larger when inspections and repairs were planned separately than when they shared a campaign cost.</p>
+<p>The policies also showed behavior that we had not prescribed. With a campaign cost, they grouped inspections in the same year. In the steel frame, they repaired mainly the locations that matter most to the reliability of the whole structure.</p>
+<h2>Limitations</h2>
+<p>The correlation between components has to be specified in advance. Training took 30 to 46 hours for the ten-component system and 85 to 96 hours for the frame.</p>
+<p><a href="teaching.html">Back to Teaching</a></p>
+</main>
+<footer>Mock-up for discussion. The text is a draft.</footer>
+</body>
+</html>
