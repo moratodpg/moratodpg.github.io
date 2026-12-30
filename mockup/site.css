@@ -71,3 +71,4 @@ footer{padding:18px var(--g);font-size:14px}
 .page .ch h2{margin:0;font-size:30px;line-height:1}.ch h2 span{display:block;font:15px/1.4 Archivo,Arial,sans-serif;letter-spacing:0;margin-top:.5em}.ch p{margin:-.3em 0 0}
 .ch svg{width:100%;height:auto;fill:currentColor}.ch .i{fill:var(--y);stroke:currentColor;stroke-width:1.2}.ch .r{stroke:var(--fix);fill:none}
 @media(max-width:1000px){.ch{grid-template-columns:1fr}.ch p{margin:.7em 0 0}.ch svg{max-width:360px;margin-top:1.4em}}
+.todo{border-left:3px solid var(--red);padding-left:12px;font:15px/1.5 Archivo,Arial,sans-serif}.page .ch .todo{margin-top:1em}
