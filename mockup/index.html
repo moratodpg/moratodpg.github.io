@@ -19,9 +19,8 @@
 <figure id="plate"><canvas id="cv" role="img" aria-label="Sixty horizontal lines, one per structural component, over forty years. Lines thicken as the probability of failure grows, rings mark inspections, and lines become thin again after repair."></canvas></figure>
 <div id="text">
 <section data-v="0">
-<h1>How can society make sound decisions about the physical world when the evidence is never complete?</h1>
-<p>We develop probabilistic models and reinforcement learning methods to plan the inspection, repair and reuse of structures. The plans account for the uncertainty in the condition of each structure and for the risk of failure.</p>
-<p class="toc"><a href="#scale">Managing infrastructure at scale</a><br><a href="#evidence">What evidence is enough?</a><br><a href="#learned">What has the policy learned?</a><br><a href="#climate">Deciding under an uncertain climate</a><br><a href="#practice">Putting policies into practice</a></p>
+<h1>How do we keep the world's infrastructure safe for the next hundred years?</h1>
+<p class="toc"><a href="#scale">Managing infrastructure at scale</a><br><a href="#evidence">What evidence is enough?</a><br><a href="#learned">Policies that engineers can check</a><br><a href="#climate">Deciding under an uncertain climate</a><br><a href="#practice">Putting policies into practice</a></p>
 <p class="cap">The drawing follows sixty structures for forty years. A line thickens as the chance of failure grows. A ring is an inspection, a blue bar is a repair, and a red dot is a failure. It is computed in your browser by a small model made for this page.</p>
 </section>
 <section data-v="0" id="scale">
@@ -39,7 +38,7 @@
 <output id="o1" for="noise"></output>
 </section>
 <section data-v="2" id="learned">
-<h2>What has the policy learned?</h2>
+<h2>Policies that engineers can check</h2>
 <p>A policy trained with deep reinforcement learning is a neural network, and an engineer cannot read from it why a repair is postponed. We search for symbolic rules that reproduce the decisions of the policy and that an engineer can check.</p>
 <p>A second question is how agents coordinate. In <a href="https://doi.org/10.1016/j.ress.2023.109144">one study</a>, every inspection campaign had a fixed cost, and the agents learned to inspect most components in the same year, although no rule required it.</p>
 <p class="cap">Each decision is placed by the years since the last repair and the estimated damage when it was taken. Rings are inspections and dots are years without one. The shaded area is a short rule fitted to reproduce them.</p>
