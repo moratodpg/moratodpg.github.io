@@ -77,7 +77,7 @@ footer{padding:18px var(--g);font-size:14px}
 <div id="text">
 <section data-v="0">
 <h1>How can society make sound decisions about the physical world when the evidence is never complete?</h1>
-<p>We develop methods for deciding when to inspect, repair, reinforce or replace the structures that society depends on, and for judging how far the available evidence can be trusted.</p>
+<p>We develop probabilistic and AI methods that help engineers and authorities decide when to inspect, repair, reuse or replace structures, using the evidence they have and at a level of risk they can justify.</p>
 <p class="toc"><a href="#scale">Managing infrastructure at scale</a><br><a href="#evidence">What evidence is enough?</a><br><a href="#learned">What has the policy learned?</a><br><a href="#climate">Deciding under an uncertain climate</a><br><a href="#practice">Putting policies into practice</a></p>
 <p class="cap">The drawing follows sixty structures for forty years. A line thickens as the chance of failure grows. A ring is an inspection, a blue bar is a repair, and a red dot is a failure. It is computed in your browser by a small model made for this page.</p>
 </section>
@@ -86,13 +86,14 @@ footer{padding:18px var(--g);font-size:14px}
 <p>The foundations of an offshore wind farm contain many welded joints, and fatigue cracks grow in them at rates that can only be estimated. Each year the operator has to choose which joints to inspect, which to repair and which to leave, and every choice affects the years that follow. Road networks and building stocks raise the same question with other kinds of damage.</p>
 <p>The difficulty is size. Suppose the condition of one joint is described by 930 possible states, as in one of our studies. Ten joints together then have about 5 × 10<sup>29</sup>. Practice copes by fixing simple rules in advance, such as equal intervals between inspections. We formulate the problem so that it grows in proportion to the number of components, and train one agent per component to reduce the cost and risk of the whole system.</p>
 <p>For a system of ten components, the resulting plans cost <a href="https://doi.org/10.1016/j.ress.2023.109144">9.7% to 21.9% less over the life cycle</a> than optimized inspection rules. For a steel offshore frame, the reduction was 20.1% to 22.8%. Dividing the decision among agents has a price, however. On four-component systems, where a near-optimal plan can be computed for comparison, <a href="https://arxiv.org/abs/2603.11884">decentralized plans cost 0.3% more on average</a> when every component was essential, and 10.3% more when any one of them was enough.</p>
-<p>Two open benchmarks, <a href="https://github.com/moratodpg/imp_marl">IMP-MARL</a> and <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>, let other groups work on these problems. IMP-act includes transport networks managed by up to 178 agents.</p>
+<p>The gains depend on what limits the plan. In <a href="https://arxiv.org/abs/2612.32677">IMP-act</a>, agents maintain road networks under a shared budget. In the best runs, they reduced the total cost, including travel delays, by 14.7% with 12 agents, 17.3% with 60 and 24.1% with 178, compared with an optimized engineering rule. When the budget was unlimited, the advantage largely disappeared, because the rule already kept the roads in good condition.</p>
+<p>IMP-act and its predecessor <a href="https://github.com/moratodpg/imp_marl">IMP-MARL</a> are open, so that other groups can test their own methods. IMP-act contains 37 networks, the largest with 1,090 agents.</p>
 </section>
 <section data-v="1" id="evidence">
 <h2>What evidence is enough?</h2>
-<p>A structural component enters service only after someone has judged that enough is known about it. For a familiar steel, that judgement rests on decades of tests and standards. For a new material there may be only a handful of tests. For a component taken from an old structure to be used again, the original records may be missing and its loading history unknown.</p>
-<p>Testing until no doubt remains is rarely affordable, and asking for the same evidence in every case keeps good materials and reusable components out of use. We treat qualification as a decision that weighs what one more test would tell us, what it costs, and what could go wrong if the component were accepted today. The same reasoning applies to machine learning models, whose predictions can stand in for some tests only when we know how far to trust them.</p>
-<p>Part of this work concerns the choice of data. In <a href="https://arxiv.org/abs/2507.04929">ConBatch-BAL</a>, we select which observations to collect, a batch at a time, when the budget is limited.</p>
+<p>Before a structural component enters service, someone has to judge that enough is known about it. That is difficult for a new material, because there is little experience of how it performs. It is also difficult for a component recovered from an older structure, because its records may be incomplete. In both cases a sound component may be rejected, or tested at a cost that removes the benefit of using it.</p>
+<p>We develop probabilistic methods that combine records, measurements and experience with similar components, and that state how uncertain the result is. A component with less evidence behind it can then be used more cautiously instead of being turned away. Predictions from machine learning models can be part of the evidence, provided that their errors are quantified.</p>
+<p>Whether to test further is a decision in its own right, and it depends on what the result could change. <a href="https://arxiv.org/abs/2507.04929">ConBatch-BAL</a> addresses a related problem: which data to collect for training a machine learning model when the budget is limited.</p>
 <p class="cap">In the drawing, one structure is enlarged. The dark band covers the damage we consider plausible, and the line inside it is the middle estimate. The band widens while nothing is measured and narrows after an inspection.</p>
 <label for="noise">Precision of each inspection</label>
 <input id="noise" type="range" min="0" max="10" step="1" value="7">
@@ -110,8 +111,8 @@ footer{padding:18px var(--g);font-size:14px}
 </section>
 <section data-v="3" id="climate">
 <h2>Deciding under an uncertain climate</h2>
-<p>Much of the infrastructure built or repaired today will still be in use in the second half of the century. The conditions it will meet depend on future emissions, on the response of the climate and on local effects, and there is no agreed way to assign probabilities to them. This is known as deep uncertainty, and it weakens any method that optimizes for a single expected future.</p>
-<p>We are developing ways to decide under these conditions. Some choices, such as the size of a foundation, are hard to reverse. Others, such as monitoring or upgrading in stages, cost something now and leave room to respond later. We want to know how much that flexibility is worth, and which observations should prompt a change of plan.</p>
+<p>Infrastructure lasts for decades, so decisions taken now depend on climate conditions that nobody can predict with confidence. Acting too late leaves people exposed to losses that could have been avoided. Building too early, or too large, uses resources that may not be needed and can rule out better options later. Experts may not even agree on how likely each future is, a situation known as deep uncertainty.</p>
+<p>We study how the choice and timing of interventions can change as new information becomes available. A useful plan states what to do now, which observations would justify a change, and how long that change would take. It should also perform acceptably if the climate differs from the assumptions behind it. Flexibility has a cost of its own, and part of the work is to find out when it is worth paying for.</p>
 <p class="cap">In the drawing, twelve structures share the same first twelve years and then enter five futures, in which damage accelerates at different rates. The two plans below need about the same number of repairs in the mildest future.</p>
 <fieldset><legend>After year 12</legend>
 <label><input type="radio" name="plan" id="fixed" value="1" checked> Follow a fixed schedule</label>
@@ -120,8 +121,8 @@ footer{padding:18px var(--g);font-size:14px}
 </section>
 <section data-v="4" id="practice">
 <h2>Putting policies into practice</h2>
-<p>A plan that is optimal in a model can still fail in an organization. The inspection vessel may already be booked, the contract may reward the wrong thing, the regulator may need a justification that the model does not provide, and the people who live with the consequences may weigh the risks differently.</p>
-<p>We therefore work across engineering and the social sciences, to understand how these decisions are made, who answers for them, and what a policy needs before it is adopted. What we learn returns to the models as constraints, objectives and requirements on how a recommendation is explained.</p>
+<p>An optimized policy can be technically sound and still never be used. Operators may lack the crew or the contract to carry it out, authorities may set priorities that differ from those in the model, and the people affected may not accept how the risks and costs are distributed.</p>
+<p>This is where our technical work meets social science. We study how organizations interpret uncertain evidence, who is responsible for each decision, and how priorities are agreed. What we learn enters the models as objectives and constraints, and it shapes how their recommendations are presented. The aim is a policy that authorities and operators can examine, adjust and take responsibility for.</p>
 <p>In Rotterdam, we developed a <a href="https://moratodpg.github.io/research.html">planning tool with the municipality</a> for energy retrofits across the city's building stock. Its models report how certain they are about their predictions.</p>
 <p class="cap">In the drawing, the same sixty structures are cared for by a crew that can make only a few visits each year.</p>
 <label for="crew">Structures the crew can visit each year</label>
@@ -142,7 +143,7 @@ footer{padding:18px var(--g);font-size:14px}
 </div>
 <div class="band" id="about">
 <div><h2>About</h2>
-<p>Pablo G. Morato is Assistant Professor in the Risk and Reliability Analysis Group at Aalborg University, after research positions at TU Munich, TU Delft, DTU and the University of Liège.</p></div>
+<p>Pablo G. Morato is Tenure-Track Assistant Professor in the Department of the Built Environment at Aalborg University, after research positions at TU Munich, TU Delft, DTU and the University of Liège.</p></div>
 <div><p>The work on offshore wind was carried out in PhairywinD and MAXWind, two projects of the Belgian Energy Transition Fund.</p>
 <p><a href="mailto:pgmd@build.aau.dk">pgmd@build.aau.dk</a><br>Fredrik Bajers Vej 7K, 9220 Aalborg, Denmark</p>
 <p><a href="https://github.com/moratodpg">GitHub</a>, <a href="https://orcid.org/0000-0002-2744-0650">ORCID</a>, <a href="https://linkedin.com/in/pablomorato">LinkedIn</a></p></div>
